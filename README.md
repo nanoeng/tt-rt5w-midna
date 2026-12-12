@@ -1,7 +1,7 @@
 # tt-rt5w-midna: MIDNA-CRYO (IHP SG13G2, TTIHP27a candidate)
 
 Pre-silicon layout and verification artefacts for a weak-inversion charge-integrator tile
-(1x2 analog tile, ua[0]-ua[5]). This is No sky130 files are included.
+(1x2 analog tile, ua[0]-ua[5]). No sky130 files are included.
 No silicon exists; all circuit numbers elsewhere are simulation results.
 
 ## Contents
