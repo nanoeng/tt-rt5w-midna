@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TTIHP analog tile floorplanner</title>
+<meta name="claude:search" content="Drag-and-drop floorplanner for a Tiny Tapeout IHP SG13G2 1x2 analog tile (202.08 x 313.74 um). Place blocks on the die, assign ua pins, and a live checklist checks power-stripe keep-outs, overlaps, spacing, symmetry groups and pin order. Exports the placement as JSON. Also called a layout floorplan or placement checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#d0d0d0;--acc:#CB6015;--ok:#2a7a3b;--bad:#b3261e;--warn:#9a6700;--card:#f6f6f6}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#9a9a9a;--line:#3a3a3a;--card:#222;--ok:#5fd37a;--bad:#ff7b72;--warn:#e3b341}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:10px 16px;border-bottom:1px solid var(--line)}h1{font-size:16px;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:12px}
+main{display:flex;gap:16px;padding:12px 16px;flex-wrap:wrap}
+#cv{border:1px solid var(--line);background:var(--card);touch-action:none;max-width:100%}
+.side{flex:1;min-width:300px;max-width:560px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:10px}
+h2{font-size:13px;margin:0 0 6px;color:var(--acc)}
+label{display:inline-block;margin:2px 8px 2px 0;font-size:12px}input,select{font:inherit;width:70px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:2px 4px}
+select{width:auto}button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:4px;padding:4px 10px;cursor:pointer;margin-right:6px}
+button.s{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}li{padding:3px 0;border-bottom:1px dotted var(--line);font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.src{color:var(--mut);font-size:11px}
+textarea{width:100%;height:110px;font:11px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+</style></head><body>
+<header><h1>TTIHP analog tile floorplanner (1x2, IHP SG13G2)</h1>
+<p>Drag blocks, edit size/group/pin in the panel. Footprints are <b>placeholders</b>: replace them with bounding boxes extracted from your GDS. Tile and pin data from the TT IHP 1x2 analog DEF.</p></header>
+<main>
+<svg id="cv" width="445" height="690" viewBox="0 0 202.08 313.74"></svg>
+<div class="side">
+<div class="card"><h2>Selected block</h2><div id="sel">Click a block.</div></div>
+<div class="card"><h2>Rule settings</h2>
+<label>min gap µm <input id="gap" type="number" value="5" step="0.5"></label>
+<label>stripe width µm <input id="sw" type="number" value="2.4" step="0.1"></label>
+<label>stripe spacing µm <input id="ss" type="number" value="1.64" step="0.01"></label>
+<label>stripe pair x µm <input id="sx" type="number" value="1" step="0.5"></label>
+<label>symmetry tol µm <input id="tol" type="number" value="1" step="0.5"></label>
+<div class="src">Stripe width/spacing/position default to the TT magic_init_project.tcl script (VDPWR x=1, VGND x=6, y 5–308); minimum width 2.1 µm, spacing 1.64 µm per TT analog specs. Gap and tolerance are project rules, not PDK values.</div></div>
+<div class="card"><h2>Checklist</h2><ul id="chk"></ul></div>
+<div class="card"><h2>Export</h2><button id="ex">Update JSON</button><button class="s" id="cp">Copy</button><button class="s" id="im">Import JSON</button><br><textarea id="js"></textarea></div>
+</div></main>
+<script>
+const W=202.08,H=313.74;
+const UA=[190.165,165.685,141.205,116.725,92.245,67.765,43.285,18.805]; // ua[0..7] pin x (left edge) from tt_analog_1x2.def
+let blocks=[
+ {n:"OTA+bias",x:14,y:40,w:97.7,h:64,g:"",ua:"0",c:"#CB6015"},
+ {n:"Cf (cmim)",x:173.5,y:14,w:8.2,h:8.2,g:"",ua:"",c:"#2f6fb3"},
+ {n:"Comparator",x:122.7,y:40,w:32.6,h:25.7,g:"",ua:"",c:"#7a4fb3"},
+ {n:"Trim/ref DAC",x:163.2,y:40,w:37.8,h:102.8,g:"",ua:"4",c:"#2a7a3b"},
+ {n:"PTAT sensor + chopped comparator",x:14,y:168.8,w:86.4,h:75.9,g:"",ua:"3,5",c:"#b3261e"},
+ {n:"Dual-slope ref switch",x:16,y:252.6,w:18.6,h:16.8,g:"",ua:"",c:"#888"}];;
+let sel=null,drag=null;const cv=document.getElementById('cv');const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value);
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||cv).appendChild(e);return e}
+function stripes(){const sw=num('sw'),sp=num('ss'),x=num('sx');return [{n:"VDPWR",x:x,w:sw},{n:"VGND",x:x+Math.max(5,sw+sp),w:sw}]}
+function draw(){cv.innerHTML='';
+ el('rect',{x:0,y:0,width:W,height:H,fill:'none',stroke:'#888','stroke-width':.6});
+ // digital pins top (Metal4) / analog pins bottom (TopMetal1) -- y axis down in SVG: die y=0 is bottom
+ for(let i=0;i<8;i++){el('rect',{x:UA[i],y:H-2,width:1.75,height:2,fill:i<6?'#CB6015':'#aaa'});const t=el('text',{x:UA[i]-1,y:H-3.5,'font-size':4,fill:'currentColor'});t.textContent='ua'+i}
+ el('rect',{x:29,y:0,width:160,height:1,fill:'#2f6fb3'});const t=el('text',{x:60,y:5.5,'font-size':4,fill:'currentColor'});t.textContent='digital pins (Metal4, top edge)';
+ for(const s of stripes()){el('rect',{x:s.x,y:H-308,width:s.w,height:303,fill:s.n=='VDPWR'?'#b3261e':'#2f6fb3',opacity:.6});}
+ blocks.forEach((b,i)=>{const g=el('g',{});const r=el('rect',{x:b.x,y:H-b.y-b.h,width:b.w,height:b.h,fill:b.c,'fill-opacity':.35,stroke:i===sel?'#000':b.c,'stroke-width':i===sel?1:.5,style:'cursor:move'},g);
+  const t=el('text',{x:b.x+2,y:H-b.y-b.h+6,'font-size':5,fill:'currentColor','pointer-events':'none'},g);t.textContent=b.n+(b.ua!==''?' → ua'+b.ua:'')+(b.g?' ['+b.g+']':'');
+  r.addEventListener('pointerdown',e=>{sel=i;const p=pt(e);drag={i,dx:p.x-b.x,dy:(H-p.y)-b.y};r.setPointerCapture(e.pointerId);panel();draw()});
+ });
+ check();}
+function pt(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),b=blocks[drag.i];b.x=Math.round((p.x-drag.dx)*2)/2;b.y=Math.round(((H-p.y)-drag.dy)*2)/2;draw();panel(true)});
+cv.addEventListener('pointerup',()=>{drag=null});
+function panel(keep){const b=blocks[sel];if(!b){return}
+ if(keep&&document.activeElement&&$('sel').contains(document.activeElement))return;
+ $('sel').innerHTML=`<b>${b.n}</b><br><label>x <input id="px" type="number" step=".5" value="${b.x}"></label><label>y <input id="py" type="number" step=".5" value="${b.y}"></label><label>w <input id="pw" type="number" step=".5" value="${b.w}"></label><label>h <input id="ph" type="number" step=".5" value="${b.h}"></label><br><label>match group <input id="pg" type="text" value="${b.g}" style="width:80px"></label><label>ua pin <select id="pu"><option value="">none</option>${[0,1,2,3,4,5].map(k=>`<option ${String(b.ua)===String(k)?'selected':''}>${k}</option>`).join('')}</select></label><br><button class="s" id="dup">Duplicate</button><button class="s" id="del">Delete</button> <button class="s" id="add">New block</button>`;
+ for(const [id,k] of [['px','x'],['py','y'],['pw','w'],['ph','h']])$(id).oninput=e=>{b[k]=parseFloat(e.target.value)||0;draw()};
+ $('pg').oninput=e=>{b.g=e.target.value;draw()};$('pu').onchange=e=>{b.ua=e.target.value;draw()};
+ $('dup').onclick=()=>{blocks.push({...b,n:b.n+'_2',x:b.x+5,y:b.y+5});sel=blocks.length-1;panel();draw()};
+ $('del').onclick=()=>{blocks.splice(sel,1);sel=null;$('sel').textContent='Click a block.';draw()};
+ $('add').onclick=()=>{blocks.push({n:'Block'+blocks.length,x:20,y:20,w:30,h:30,g:'',ua:'',c:'#888'});sel=blocks.length-1;panel();draw()};}
+function ov(a,b,gap){return a.x<b.x+b.w+gap&&b.x<a.x+a.w+gap&&a.y<b.y+b.h+gap&&b.y<a.y+a.h+gap}
+function check(){const gap=num('gap'),tol=num('tol'),sw=num('sw'),ss=num('ss'),R=[];
+ const add=(ok,txt,src)=>R.push(`<li class="${ok===null?'warn':ok?'ok':'bad'}">${ok===null?'◇':ok?'✔':'✘'} ${txt} <span class="src">${src}</span></li>`);
+ add(blocks.every(b=>b.x>=0&&b.y>=0&&b.x+b.w<=W&&b.y+b.h<=H),'All blocks inside the tile (202.08 × 313.74 µm)','TT IHP 1x2 DEF');
+ const st=stripes(),sx0=st[0].x,sx1=st[1].x+st[1].w;
+ add(blocks.every(b=>b.x>=sx1+ss||b.x+b.w<=sx0-ss),'Blocks clear of the power stripes (stripe clearance = stripe spacing)','TT power stripes');
+ add(sw>=2.1,`Stripe width ≥ 2.1 µm (now ${sw})`,'TT analog specs');
+ add(ss>=1.64,`Stripe spacing ≥ 1.64 µm (now ${ss})`,'TT analog specs');
+ add(sx0>=0&&st[1].x+st[1].w<=W&&true,'Stripes ordered VDPWR, VGND, vertical, y 5–308 µm: starts within bottom 10 µm, reaches top 10 µm','magic_init_project.tcl');
+ let bad=[];for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++)if(ov(blocks[i],blocks[j],gap))bad.push(blocks[i].n+'/'+blocks[j].n);
+ add(!bad.length,`No overlaps and gap ≥ ${gap} µm`+(bad.length?': '+bad.join(', '):''),'project rule');
+ const used=blocks.map(b=>b.ua).filter(v=>v!=='').flatMap(v=>String(v).split(',').map(Number)).sort((a,b)=>a-b);
+ add(new Set(used).size===used.length,'Each ua pin used by at most one block','TT pinout');
+ add(used.every((v,i)=>v===i),'ua pins used in order 0,1,2… without gaps','TT analog specs');
+ const groups={};blocks.forEach(b=>{if(b.g)(groups[b.g]=groups[b.g]||[]).push(b)});
+ const cx=(sx1+W)/2;let sym=true,msg=[];
+ for(const g in groups){const L=groups[g];if(L.length%2){sym=false;msg.push(g+': odd count');continue}
+  const c=L.map(b=>b.x+b.w/2).sort((a,b)=>a-b);for(let i=0;i<c.length/2;i++){if(Math.abs((c[i]+c[c.length-1-i])/2-(c.reduce((a,b)=>a+b)/c.length))>tol){sym=false;msg.push(g)}}
+  const ys=L.map(b=>b.y).sort((a,b)=>a-b);if(ys[ys.length-1]-ys[0]>tol&&L.length==2){sym=false;msg.push(g+': y offset')}}
+ add(sym,'Matching groups are mirror-symmetric about their own axis and share y'+(msg.length?' ('+msg.join('; ')+')':''),'project rule');
+ const hi=blocks.filter(b=>b.ua!==''&&b.y>=H/2);add(hi.length===0?true:null,'Pin-connected analog blocks in the lower half (ua pins are on the bottom edge)'+(hi.length?' — advisory, upper-half: '+hi.map(b=>b.n).join(', ')+' (needs a long M4/M5 lane; v5 routes it and passes DRC/LVS)':''),'advisory');
+ const lanes=blocks.filter(b=>b.y>40&&b.x+b.w>114&&b.x<182&&b.y+b.h>150);
+ add(lanes.length===0,'Blocks above the first row keep clear of the M4 digital-pin lanes (x 114–182 µm run from the first-row tracks to the top edge)'+(lanes.length?': '+lanes.map(b=>b.n).join(', '):''),'generator rule (learned from routing)');
+ add(blocks.every(b=>b.w*b.h>0&&b.w<=190),'Every block fits one tile width with 10 µm margin for lanes','generator rule');
+ add(null,'Even number of rhigh segments per resistor (ends on the same side of the pcell)','generator rule — manual');
+ add(null,'Unused uo_out / uio_out / uio_oe tied to GND (verify in RTL)','TT rule — manual');
+add(null,'Fill: run IHP filler (Qt KLayout macros sg13g2_filler_*.lym need a temporary EdgeSeal 39/0 frame; Magic generate_fill.py needs none). Min Activ density AFil.g 35% was still short in v5 — leave free area for Activ/GatPoly dummies','manual (density)');
+ add(null,'Submit the UNFILLED GDS to the TT precheck: fill datatype 22 layers fail its layer check (TT adds fill later)','TT precheck');
+ add(null,'No npn13G2/ESD PyCell marker layers 26/0, 33/0, 1/20 in the tile (TT precheck layer check); HeatTrans 51/0 stripped','TT precheck');
+ add(null,'prBoundary on 189/4 = tile outline; pin-purpose shapes 50/2 (M4 digital pins) and 126/2 (TM1 pads/stripes); no $$$CONTEXT_INFO$$$ cell; top cell name tt_um_*','TT precheck');
+ add(null,'Run Magic drc(full) on tile and every block (LU.d in npn/ptap PyCells is a known false-family)','manual');
+ add(null,'Every ua pad ≥ TM1 pad size; digital pins only on M4 at DEF positions','TT IHP 1x2 DEF');
+ add(null,'rhigh resistors: even segment count, 1.35 µm segment spacing','generator rule');
+ add(null,'Guard rings and well taps added per block (run DRC/LVS)','manual');
+ add(null,'Run the IHP KLayout DRC/LVS decks after export','manual');
+ $('chk').innerHTML=R.join('')}
+function exportJ(){$('js').value=JSON.stringify({tile:{w:W,h:H},blocks,rules:{gap:num('gap'),stripe_w:num('sw'),stripe_s:num('ss'),stripe_x:num('sx'),tol:num('tol')}},null,1)}
+$('ex').onclick=exportJ;$('cp').onclick=()=>{exportJ();try{navigator.clipboard.writeText($('js').value)}catch(e){$('js').select()}};
+$('im').onclick=()=>{try{const d=JSON.parse($('js').value);blocks=d.blocks;draw()}catch(e){$('js').value='Invalid JSON'}};
+['gap','sw','ss','sx','tol'].forEach(i=>$(i).oninput=draw);
+draw();exportJ();
+</script></body></html>
