@@ -2,7 +2,7 @@
 yaml_version: 6
 project:
   title:        "MIDNA-CRYO weak-inversion charge integrator"
-  author:       "R"
+  author:       "nanoeng"
   discord:      ""
   description:  "Weak-inversion (gm/ID) cryogenic charge integrator, 6-bit current DAC, comparator, PTAT sensor with chopped comparator, dual-slope reference switch"
   language:     "Analog"
@@ -11,7 +11,7 @@ project:
   analog_pins: 6
   top_module:  "tt_um_midna_cryo_ihp"
   source_files:
-    - "tt_um_midna_cryo_ihp.v"
+    - "project.v"
 pinout:
   ui[0]: "DAC bit 0"
   ui[1]: "DAC bit 1"
