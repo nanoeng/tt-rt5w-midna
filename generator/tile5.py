@@ -16,9 +16,11 @@ ota=build('ota',ota_block_rows(),OTA_PORTS)
 cmpb=build('cmp',cmp_rows(),CMP_PORTS)
 dac=build('dac',dac_rows(int(os.environ.get('DACN','5'))),DAC_PORTS)
 Y0=40.0
-place={'ota':(14.0,Y0,ota),'cmp':(14.0+ota['w']+8+float(os.environ.get('CMPX','3')),Y0,cmpb)}
-import os; place['dac']=(place['cmp'][0]+cmpb['w']+8+float(os.environ.get('DACX','0')),Y0,dac)
-H1=max(b['h'] for b in (ota,cmpb,dac))
+# 1.2 V sizing made the OTA 135 um wide: row 1 = OTA + DAC; the comparator sits in the free band above the OTA
+place={'ota':(14.0,Y0,ota)}
+place['dac']=(14.0+ota['w']+8+float(os.environ.get('DACX','0')),Y0,dac)
+place['cmp']=(float(os.environ.get('CMPX','90')),Y0+ota['h']+float(os.environ.get('CMPDY','9')),cmpb)
+H1=max(b['h'] for b in (ota,dac))
 Y2=Y0+H1+26
 ptsb=build('pts',pts_rows(),PTS_PORTS); dswb=build('dsw',dsw_rows(),DSW_PORTS)
 place['pts']=(14.0,Y2,ptsb)
@@ -145,5 +147,5 @@ for i,(n1,x1,a1,b1) in enumerate(lanes):
     for (n2,x2,a2,b2) in lanes[i+1:]:
         if n1!=n2 and abs(x1-x2)<0.8 and min(max(a1,b1),max(a2,b2))>max(min(a1,b1),min(a2,b2)): bad.append((n1,n2,round(x1,2),round(x2,2)))
 print('lane conflicts at construction:',bad)
-ly.write('/home/claude/tt26/cmos5l/layout5/tt_um_midna_cryo_ihp.gds'); print('written; bbox',TOP.bbox().to_s())
+ly.write('/home/claude/tt26/cmos5l/layout6/tt_um_midna_cryo_ihp.gds'); print('written; bbox',TOP.bbox().to_s())
 for n,(x,y,b) in place.items(): print(n,{k:(round(x+v[0],2),round(y+v[1],1),round(y+v[2],1)) for k,v in b['spine'].items()})

@@ -1,4 +1,4 @@
-# Step 2 - gm/ID sizing and simulation on the SG13CMOS5L tree
+# Step 2 - gm/ID sizing and simulation on the SG13CMOS5L tree (superseded: these were run at 1.8 V; see vdd_1p2V_update.md for the 1.2 V results)
 
 Run from IHP-Open-PDK `dev`/ihp-sg13cmos5l (PDK_ROOT=ihp-pdk-dev, PDK=ihp-sg13cmos5l), ngspice + OSDI built from its Verilog-A (openvaf-r).
 

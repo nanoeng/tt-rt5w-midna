@@ -1,8 +1,8 @@
 import json
 from eng import *
 from blocks2 import rhigh_dev
-M=json.load(open('/home/claude/tt26/gmid4/sizes_misc.json'))
-PT=json.load(open('/home/claude/tt26/sim27/ptat_trip.json'))
+M=json.load(open('/home/claude/tt26/cmos5l/gmid/sizes_misc.json'))
+PT=json.load(open('/home/claude/tt26/cmos5l/sim27/ptat_trip.json'))
 def tg(name,a,b,gn,gp,pn=True):
     return mos(name+'n','n',M['tg_n']['W'],M['tg_n']['L'],a,gn,b), mos(name+'p','p',M['tg_p']['W'],M['tg_p']['L'],a,gp,b)
 def inv(name,i,o):
@@ -20,7 +20,7 @@ def ptc_rows():
     ntp=12; ltp=(480e3-300)/2956.0/ntp
     r5=[tap('n','gnd'),rhigh_dev('Ra',ntp,round(ltp,2),'vdd','c1'),rhigh_dev('Rb',ntp,round(ltp,2),'vdd','tn'),rhigh_dev('Rn',2,round(PT['rtn_l']/2,2),'tn','c2'),tap('n','gnd')]
     return [r1,r2,r3,r4,r5]
-PM=json.load(open('/home/claude/tt26/sim27/ptat_mos.json')); PTM=json.load(open('/home/claude/tt26/sim27/ptat_trip_mos.json'))
+PM=json.load(open('/home/claude/tt26/cmos5l/sim27/ptat_mos.json')); PTM=json.load(open('/home/claude/tt26/cmos5l/sim27/ptat_trip_mos.json'))
 def pts_rows():
     r=ptc_rows()[:4]   # comparator + chopper rows (resistor row replaced by the MOS sensor)
     import math

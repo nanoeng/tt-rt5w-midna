@@ -1,62 +1,63 @@
 {
  "dac_unit": {
-  "W": 0.727,
+  "W": 0.724,
   "L": 1.0,
   "gm_id": 20,
   "ID_uA": 0.5,
   "note": "binary-weighted by unit multiples"
  },
  "dac_sw_msb": {
-  "W": 2.788,
+  "W": 4.246,
   "L": 0.13,
   "Ron_target": 160
  },
  "reset_sw": {
-  "W": 0.3,
+  "W": 3.914,
   "L": 0.13,
-  "Ron_target": 1500
+  "Ron_target": 1500,
+  "vgs_ref": "CM 0.6V -> VGS 0.6V"
  },
  "cmp_in": {
   "type": "n",
   "L": 0.25,
   "gm_id": 24,
   "ID_uA": 10,
-  "W": 11.489
+  "W": 12.768
  },
  "cmp_latch_n": {
   "type": "n",
   "L": 0.13,
   "gm_id": 20,
   "ID_uA": 10,
-  "W": 4.853
+  "W": 5.194
  },
  "cmp_latch_p": {
   "type": "p",
   "L": 0.13,
   "gm_id": 20,
   "ID_uA": 10,
-  "W": 8.308
+  "W": 9.44
  },
  "cmp_tail": {
   "type": "n",
   "L": 0.13,
   "gm_id": 20,
   "ID_uA": 20,
-  "W": 5.07,
+  "W": 5.106,
   "note": "clocked (gate at VDD): gm/ID LUT not applicable; halved after transient offset check"
  },
  "cmp_pre": {
   "type": "p",
   "L": 0.13,
   "Ron_target": 3000,
-  "W": 0.466
+  "W": 0.682
  },
  "tg_n": {
-  "W": 0.446,
+  "W": 5.871,
   "L": 0.13
  },
  "tg_p": {
-  "W": 1.397,
+  "W": 11.165,
   "L": 0.13
  },
  "inv_n": {

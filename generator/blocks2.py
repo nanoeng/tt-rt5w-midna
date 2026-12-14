@@ -24,7 +24,7 @@ def npn_dev(name,Nx,cb,e):
     d=cust(name,W,x1-x0,y1-y0,[(cb,-1.55-x0,1.32-y0-0.15,'M2'),(e,ecx-x0,0.60-y0,'M2')],ox=-x0,oy=-y0); d['spice']=('npn',cb,e,Nx); return d
 def ota_block_rows():
     rows=ota_rows()
-    Rs=json.load(open('/home/claude/tt26/sim27/bias_res.json'))
+    Rs=json.load(open('/home/claude/tt26/cmos5l/sim27/bias_res.json'))
     rows.append([tap('n','gnd'),
       rhigh_dev('Rbn',Rs['Rbn']['n'],Rs['Rbn']['l_seg'],'vdd','vbn'),rhigh_dev('Rbp',Rs['Rbp']['n'],Rs['Rbp']['l_seg'],'vbp','gnd'),
       rhigh_dev('Rcn',Rs['Rcn']['n'],Rs['Rcn']['l_seg'],'vdd','vcn'),rhigh_dev('Rcp',Rs['Rcp']['n'],Rs['Rcp']['l_seg'],'vcp','gnd'),tap('n','gnd')])

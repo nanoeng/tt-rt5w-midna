@@ -1,2 +1,4 @@
-14-Dec-2026 01:47:05 | INFO    | | Status           | PASS                                                         |
-14-Dec-2026 01:47:05 | INFO    | | Outcome          | Comparison mode: PASS (netlists match).                      |
+| Status           | PASS                                                         |
+| Outcome          | Comparison mode: PASS (netlists match).                      |
+| Warnings         | 0                                                            |
+| Errors           | 0                                                            |

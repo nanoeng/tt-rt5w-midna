@@ -21,7 +21,7 @@ for DRC/LVS/Magic outputs; global density rules are open on the unfilled GDS (th
 
 ## How to test
 
-Apply 1.8 V (VDPWR; the value used in simulation, not a confirmed TTIHP27a specification). Pulse ui[6] to reset the integrator, inject charge at ua[0], clock ui[7]
+Apply 1.2 V (VDPWR, as given by Tiny Tapeout staff; all simulations use 1.2 V, corners 1.08-1.32 V, mid-supply 0.6 V). Keep ua[1] (VREF) and the integrator input near 0.6 V. Pulse ui[6] to reset the integrator, inject charge at ua[0], clock ui[7]
 and read uo[0]; step the DAC with ui[0..5] and measure its current at ua[4]. Measure ua[3]/ua[5]
 for the delta-VGS sensor. Analog pin path limits quoted on the Tiny Tapeout analog page are for
 sky130 (< 500 ohm, < 5 pF, 4 mA); the values for the IHP shuttles were not confirmed.

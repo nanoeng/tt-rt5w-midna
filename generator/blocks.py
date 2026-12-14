@@ -1,7 +1,7 @@
 import json
 from eng import *
-S=json.load(open('/home/claude/tt26/gmid4/sizes_ota.json'))['sizes']
-M=json.load(open('/home/claude/tt26/gmid4/sizes_misc.json'))
+S=json.load(open('/home/claude/tt26/cmos5l/gmid/sizes_ota.json'))['sizes']
+M=json.load(open('/home/claude/tt26/cmos5l/gmid/sizes_misc.json'))
 def sz(k): return S[k]['W'],S[k]['L']
 def D(name,t,key,d,g,s,): w,l=sz(key); return mos(name,t,w,l,d,g,s)
 def ota_rows():

@@ -40,12 +40,12 @@ textarea{width:100%;height:110px;font:11px monospace;background:var(--bg);color:
 const W=202.08,H=313.74;
 const UA=[189.54,165.06,140.58,116.1,91.62,67.14,42.66,18.18]; // ua[0..7] Metal4 pad left edge (centre x 191.04−24.48·i, 3.0×1.0 µm, y 0–1) from the ihp-sg13cmos5l tt_analog_1x2.def
 let blocks=[
- {n:"OTA+bias",x:14,y:40,w:97.7,h:64,g:"",ua:"0",c:"#CB6015"},
+ {n:"OTA+bias",x:14,y:40,w:135,h:65.9,g:"",ua:"0",c:"#CB6015"},
  {n:"Cf (cap_cmomi 10x10, M1-M4)",x:170.48,y:13.19,w:11.04,h:10.43,g:"",ua:"",c:"#2f6fb3"},
- {n:"Comparator",x:122.7,y:40,w:32.6,h:25.7,g:"",ua:"",c:"#7a4fb3"},
- {n:"Trim/ref DAC",x:163.2,y:40,w:37.8,h:102.8,g:"",ua:"4",c:"#2a7a3b"},
- {n:"PTAT sensor + chopped comparator",x:14,y:168.8,w:86.4,h:75.9,g:"",ua:"3,5",c:"#b3261e"},
- {n:"Dual-slope ref switch",x:16,y:252.6,w:18.6,h:16.8,g:"",ua:"",c:"#888"}];;
+ {n:"Comparator",x:90,y:114.9,w:40.3,h:25.7,g:"",ua:"",c:"#7a4fb3"},
+ {n:"Trim/ref DAC",x:157,y:40,w:37.8,h:104.3,g:"",ua:"4",c:"#2a7a3b"},
+ {n:"PTAT sensor + chopped comparator",x:14,y:170.3,w:86.4,h:84.6,g:"",ua:"3,5",c:"#b3261e"},
+ {n:"Dual-slope ref switch",x:16,y:262.8,w:21.9,h:26.4,g:"",ua:"",c:"#888"}];;
 let sel=null,drag=null;const cv=document.getElementById('cv');const NS="http://www.w3.org/2000/svg";
 const $=id=>document.getElementById(id);const num=id=>parseFloat($(id).value);
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||cv).appendChild(e);return e}
@@ -100,6 +100,7 @@ function check(){const gap=num('gap'),tol=num('tol'),sw=num('sw'),ss=num('ss'),R
  add(null,'Unused uo_out / uio_out / uio_oe tied to GND (verify in RTL)','TT rule — manual');
 add(null,'Metal1–Metal4 only: no Metal5/Via4, TopMetal1/TopVia1, MIM or nBuLay anywhere (TopMetal1 is reserved by Tiny Tapeout for the chip power grid). Power stripes and ua pads are Metal4','TT tech/ihp-sg13cmos5l, precheck tech_data.py');
  add(null,'Horizontal tracks on Metal3, vertical lanes on Metal4 (Via3 between them); do not run Metal3 over the cap_cmomi, which uses Metal1–Metal3 over its whole footprint','generator rule');
+ add(null,'Supply: VDPWR = 1.2 V (TT staff). Every MOS is sg13_lv (thin oxide); IHP model limits are VDS 1.5 V and VGS 1.6 V, so keep the ±10 % corner (1.32 V) and any pad-driven node below them. Mid-supply analog switches get only 0.6 V of gate drive (Ron rises about 10× at 84 K).','project rule (1.2 V)');
  add(null,'Cf is a cap_cmomi (10×10 µm, M1–M4, 100.153 fF per PyCell/model). Both its Metal4 spines are the only connection points; enter from outside its bounding box. IHP: not validated on CMOS5L silicon, no corner/mismatch model','IHP-Open-PDK dev, cap_cmomi.lib');
  add(null,'Submit the UNFILLED GDS to the TT precheck: fill datatype 22 layers fail its layer check. The PyCell marker layers HeatTrans 51/0 and NoMetFiller 160/0 are not in the TT valid-layer list and are stripped for submission (NoMetFiller would otherwise keep metal fill off the cap)','TT precheck layer_check');
  add(null,'Density (global minimum 35% on Metal1–4, 35% Activ, 15% GatPoly) is open on the unfilled tile; with the official IHP filler (needs a temporary EdgeSeal 39/0 ring) Metal3 and Metal4 stay just under 35% (31.9% / 32.3%) in the reference run','manual (density)');

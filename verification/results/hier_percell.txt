@@ -1,23 +1,25 @@
 CELL cap_cmomi TOTAL 0 :: 
-CELL cmp TOTAL 5 :: {{nmos$5} 2} {{nmos$4} 2} {{pmos$3} 2} {{nmos$6} 2} {{pmos$2} 2}
-CELL dac TOTAL 6 :: {{nmos$8} 2} {{nmos$9} 2} {{nmos$10} 2} {{nmos$7} 2} {{nmos$3} 3} {{nmos$11} 2}
-CELL dsw TOTAL 4 :: {{nmos$12} 2} {{pmos$4} 2} {{nmos$3} 3} {{pmos$5} 2}
+CELL cmp TOTAL 5 :: {{nmos$5} 2} {{nmos$6} 2} {{nmos$7} 2} {{pmos$3} 2} {{pmos$2} 2}
+CELL dac TOTAL 6 :: {{nmos$8} 2} {{nmos$10} 2} {{nmos$13} 2} {{nmos$12} 2} {{nmos$9} 3} {{nmos$11} 2}
+CELL dsw TOTAL 4 :: {{pmos$4} 2} {{nmos$14} 2} {{pmos$5} 2} {{nmos$9} 3}
 CELL nmos$4 TOTAL 1 :: {{nmos$4} 2}
 CELL nmos$5 TOTAL 1 :: {{nmos$5} 2}
 CELL nmos TOTAL 1 :: {nmos 2}
 CELL nmos$1 TOTAL 1 :: {{nmos$1} 2}
 CELL nmos$2 TOTAL 1 :: {{nmos$2} 2}
-CELL nmos$3 TOTAL 1 :: {{nmos$3} 3}
+CELL nmos$3 TOTAL 1 :: {{nmos$3} 2}
 CELL nmos$6 TOTAL 1 :: {{nmos$6} 2}
 CELL nmos$7 TOTAL 1 :: {{nmos$7} 2}
 CELL nmos$8 TOTAL 1 :: {{nmos$8} 2}
-CELL nmos$9 TOTAL 1 :: {{nmos$9} 2}
+CELL nmos$9 TOTAL 1 :: {{nmos$9} 3}
 CELL nmos$10 TOTAL 1 :: {{nmos$10} 2}
 CELL nmos$11 TOTAL 1 :: {{nmos$11} 2}
 CELL nmos$12 TOTAL 1 :: {{nmos$12} 2}
 CELL nmos$13 TOTAL 1 :: {{nmos$13} 2}
+CELL nmos$14 TOTAL 1 :: {{nmos$14} 2}
+CELL nmos$15 TOTAL 1 :: {{nmos$15} 2}
 CELL ntap1 TOTAL 0 :: 
-CELL ota TOTAL 6 :: {{nmos$1} 2} {nmos 2} {{pmos$1} 2} {{nmos$2} 2} {{nmos$3} 3} {pmos 2}
+CELL ota TOTAL 7 :: {{nmos$4} 2} {{nmos$2} 2} {{nmos$3} 2} {{nmos$1} 2} {{pmos$1} 2} {pmos 2} {nmos 2}
 CELL pmos TOTAL 1 :: {pmos 2}
 CELL pmos$1 TOTAL 1 :: {{pmos$1} 2}
 CELL pmos$2 TOTAL 1 :: {{pmos$2} 2}
@@ -25,7 +27,7 @@ CELL pmos$3 TOTAL 1 :: {{pmos$3} 2}
 CELL pmos$4 TOTAL 1 :: {{pmos$4} 2}
 CELL pmos$5 TOTAL 1 :: {{pmos$5} 2}
 CELL ptap1 TOTAL 0 :: 
-CELL pts TOTAL 10 :: {{nmos$5} 2} {{nmos$12} 2} {{nmos$4} 2} {{pmos$3} 2} {{pmos$4} 2} {{nmos$6} 2} {{pmos$2} 2} {{nmos$3} 3} {{nmos$13} 2} {{pmos$5} 2}
+CELL pts TOTAL 10 :: {{nmos$14} 2} {{pmos$4} 2} {{pmos$5} 2} {{nmos$5} 2} {{nmos$9} 3} {{nmos$15} 2} {{nmos$6} 2} {{nmos$7} 2} {{pmos$3} 2} {{pmos$2} 2}
 CELL rhigh$1 TOTAL 0 :: 
 CELL rhigh$2 TOTAL 0 :: 
 CELL rhigh$3 TOTAL 0 :: 
@@ -33,4 +35,4 @@ CELL rhigh$6 TOTAL 0 ::
 CELL rhigh$7 TOTAL 0 :: 
 CELL rhigh$8 TOTAL 0 :: 
 CELL rhigh TOTAL 0 :: 
-CELL tt_um_midna_cryo_ihp TOTAL 20 :: {{nmos$5} 2} {{nmos$1} 2} {{nmos$12} 2} {{nmos$4} 2} {{pmos$3} 2} {{pmos$4} 2} {{nmos$8} 2} {{nmos$9} 2} {{nmos$6} 2} {{pmos$2} 2} {nmos 2} {{nmos$10} 2} {{pmos$1} 2} {{nmos$2} 2} {{nmos$7} 2} {{nmos$3} 3} {{nmos$11} 2} {{nmos$13} 2} {pmos 2} {{pmos$5} 2}
+CELL tt_um_midna_cryo_ihp TOTAL 22 :: {{nmos$4} 2} {{nmos$8} 2} {{pmos$4} 2} {{nmos$14} 2} {{pmos$5} 2} {{nmos$10} 2} {{nmos$13} 2} {{nmos$5} 2} {{nmos$12} 2} {{nmos$9} 3} {{nmos$2} 2} {{nmos$3} 2} {{nmos$15} 2} {{nmos$11} 2} {{nmos$1} 2} {{nmos$6} 2} {{pmos$1} 2} {{nmos$7} 2} {pmos 2} {{pmos$3} 2} {nmos 2} {{pmos$2} 2}
