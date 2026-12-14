@@ -1,4 +1,4 @@
-gds read cur_nofill.gds
+gds read cur.gds
 set f [open devrules.txt w]
 foreach c [cellname list allcells] {
  if {$c eq "(UNNAMED)"} continue

@@ -37,8 +37,8 @@ MACRO tt_um_midna_cryo_ihp
     ANTENNAGATEAREA 61.379997 ;
     ANTENNADIFFAREA 0.727600 ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 190.165 0.000 191.915 2.000 ;
+      LAYER Metal4 ;
+        RECT 189.540 0.000 192.540 1.000 ;
     END
   END ua[0]
   PIN ua[1]
@@ -46,8 +46,8 @@ MACRO tt_um_midna_cryo_ihp
     USE SIGNAL ;
     ANTENNAGATEAREA 64.252495 ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 165.685 0.000 167.435 2.000 ;
+      LAYER Metal4 ;
+        RECT 165.060 0.000 168.060 1.000 ;
     END
   END ua[1]
   PIN ua[2]
@@ -56,8 +56,8 @@ MACRO tt_um_midna_cryo_ihp
     ANTENNAGATEAREA 2.872500 ;
     ANTENNADIFFAREA 2.577200 ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 141.205 0.000 142.955 2.000 ;
+      LAYER Metal4 ;
+        RECT 140.580 0.000 143.580 1.000 ;
     END
   END ua[2]
   PIN ua[3]
@@ -66,8 +66,8 @@ MACRO tt_um_midna_cryo_ihp
     ANTENNAGATEAREA 6.040000 ;
     ANTENNADIFFAREA 3.304800 ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 116.725 0.000 118.475 2.000 ;
+      LAYER Metal4 ;
+        RECT 116.100 0.000 119.100 1.000 ;
     END
   END ua[3]
   PIN ua[4]
@@ -75,8 +75,8 @@ MACRO tt_um_midna_cryo_ihp
     USE SIGNAL ;
     ANTENNADIFFAREA 2.607800 ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 92.245 0.000 93.995 2.000 ;
+      LAYER Metal4 ;
+        RECT 91.620 0.000 94.620 1.000 ;
     END
   END ua[4]
   PIN ua[5]
@@ -85,24 +85,24 @@ MACRO tt_um_midna_cryo_ihp
     ANTENNAGATEAREA 48.320000 ;
     ANTENNADIFFAREA 16.428799 ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 67.765 0.000 69.515 2.000 ;
+      LAYER Metal4 ;
+        RECT 67.140 0.000 70.140 1.000 ;
     END
   END ua[5]
   PIN ua[6]
     DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 43.285 0.000 45.035 2.000 ;
+      LAYER Metal4 ;
+        RECT 42.660 0.000 45.660 1.000 ;
     END
   END ua[6]
   PIN ua[7]
     DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
-      LAYER TopMetal1 ;
-        RECT 18.805 0.000 20.555 2.000 ;
+      LAYER Metal4 ;
+        RECT 18.180 0.000 21.180 1.000 ;
     END
   END ua[7]
   PIN ui_in[0]
@@ -444,7 +444,7 @@ MACRO tt_um_midna_cryo_ihp
     DIRECTION INOUT ;
     USE POWER ;
     PORT
-      LAYER TopMetal1 ;
+      LAYER Metal4 ;
         RECT 1.000 5.000 3.400 308.000 ;
     END
   END VDPWR
@@ -452,7 +452,7 @@ MACRO tt_um_midna_cryo_ihp
     DIRECTION INOUT ;
     USE GROUND ;
     PORT
-      LAYER TopMetal1 ;
+      LAYER Metal4 ;
         RECT 6.000 5.000 8.400 308.000 ;
     END
   END VGND
@@ -460,11 +460,11 @@ MACRO tt_um_midna_cryo_ihp
       LAYER GatPoly ;
         RECT 14.000 40.620 184.410 262.945 ;
       LAYER Metal1 ;
-        RECT 14.140 40.800 184.270 262.895 ;
+        RECT 14.140 13.350 184.270 262.895 ;
       LAYER Metal2 ;
-        RECT 14.290 41.010 184.120 267.275 ;
+        RECT 14.290 13.350 184.120 267.275 ;
       LAYER Metal3 ;
-        RECT 14.240 42.975 200.660 267.275 ;
+        RECT 1.600 9.850 200.660 283.775 ;
       LAYER Metal4 ;
         RECT 30.120 312.530 33.240 312.740 ;
         RECT 33.960 312.530 37.080 312.740 ;
@@ -509,12 +509,15 @@ MACRO tt_um_midna_cryo_ihp
         RECT 183.720 312.530 186.840 312.740 ;
         RECT 187.560 312.530 190.680 312.740 ;
         RECT 191.400 312.530 200.660 312.740 ;
-        RECT 29.450 0.850 200.660 312.530 ;
-      LAYER Metal5 ;
-        RECT 1.600 0.550 200.660 283.775 ;
-      LAYER TopMetal1 ;
-        RECT 173.820 3.640 191.915 21.880 ;
-        RECT 173.820 2.000 188.525 3.640 ;
+        RECT 29.450 1.210 200.660 312.530 ;
+        RECT 29.450 1.000 42.450 1.210 ;
+        RECT 45.870 1.000 66.930 1.210 ;
+        RECT 70.350 1.000 91.410 1.210 ;
+        RECT 94.830 1.000 115.890 1.210 ;
+        RECT 119.310 1.000 140.370 1.210 ;
+        RECT 143.790 1.000 164.850 1.210 ;
+        RECT 168.270 1.000 189.330 1.210 ;
+        RECT 192.750 1.000 200.660 1.210 ;
   END
 END tt_um_midna_cryo_ihp
 END LIBRARY

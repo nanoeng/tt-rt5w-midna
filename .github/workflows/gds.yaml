@@ -25,7 +25,7 @@ jobs:
           gds_path: gds/${{ steps.top_module.outputs.TOP_MODULE }}.gds
           lef_path: lef/${{ steps.top_module.outputs.TOP_MODULE }}.lef
           verilog_path: src/project.v
-          pdk: ihp-sg13g2 # template default is ihp-sg13cmos5l; this layout is SG13G2
+          pdk: ihp-sg13cmos5l
 
   precheck:
     needs: gds

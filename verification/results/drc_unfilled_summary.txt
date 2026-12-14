@@ -4,7 +4,5 @@
      1 M2.j                         5.17. M2.j: Min. global Metal2 density [%]: 35.00.
      1 M3.j                         5.17. M3.j: Min. global Metal3 density [%]: 35.00.
      1 M4.j                         5.17. M4.j: Min. global Metal4 density [%]: 35.00.
-     1 M5.j                         5.17. M5.j: Min. global Metal5 density [%]: 35.00.
      1 TM1.c                        5.22. TM1.c: Min. global TopMetal1 density [%]: 25.00.
-     1 TM2.c                        5.25. TM2.c: Min. global TopMetal2 density [%]: 25.00.
-TOTAL 9
+TOTAL 7

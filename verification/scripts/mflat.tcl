@@ -1,4 +1,4 @@
-gds read cur_nofill.gds
+gds read cur.gds
 load tt_um_midna_cryo_ihp
 select top cell
 drc style drc(full)

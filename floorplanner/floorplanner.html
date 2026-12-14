@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>TTIHP analog tile floorplanner</title>
-<meta name="claude:search" content="Drag-and-drop floorplanner for a Tiny Tapeout IHP SG13G2 1x2 analog tile (202.08 x 313.74 um). Place blocks on the die, assign ua pins, and a live checklist checks power-stripe keep-outs, overlaps, spacing, symmetry groups and pin order. Exports the placement as JSON. Also called a layout floorplan or placement checker.">
+<meta name="claude:search" content="Drag-and-drop floorplanner for a Tiny Tapeout IHP SG13CMOS5L (TTIHP27a) 1x2 analog tile (202.08 x 313.74 um). Place blocks on the die, assign ua pins, and a live checklist checks power-stripe keep-outs, overlaps, spacing, symmetry groups and pin order. Exports the placement as JSON. Also called a layout floorplan or placement checker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#d0d0d0;--acc:#CB6015;--ok:#2a7a3b;--bad:#b3261e;--warn:#9a6700;--card:#f6f6f6}
@@ -20,8 +20,8 @@ ul{list-style:none;margin:0;padding:0}li{padding:3px 0;border-bottom:1px dotted 
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.src{color:var(--mut);font-size:11px}
 textarea{width:100%;height:110px;font:11px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
 </style></head><body>
-<header><h1>TTIHP analog tile floorplanner (1x2, IHP SG13G2)</h1>
-<p>Drag blocks, edit size/group/pin in the panel. Footprints are <b>placeholders</b>: replace them with bounding boxes extracted from your GDS. Tile and pin data from the TT IHP 1x2 analog DEF.</p></header>
+<header><h1>TTIHP27a analog tile floorplanner (1x2, IHP SG13CMOS5L)</h1>
+<p>Drag blocks, edit size/group/pin in the panel. Footprints are <b>placeholders</b>: replace them with bounding boxes extracted from your GDS. Tile, pin and power-stripe data from the TT ihp-sg13cmos5l 1x2 analog DEF and magic_init_project.tcl (Metal1–Metal4 only; TopMetal1 is reserved for the chip grid).</p></header>
 <main>
 <svg id="cv" width="445" height="690" viewBox="0 0 202.08 313.74"></svg>
 <div class="side">
@@ -38,10 +38,10 @@ textarea{width:100%;height:110px;font:11px monospace;background:var(--bg);color:
 </div></main>
 <script>
 const W=202.08,H=313.74;
-const UA=[190.165,165.685,141.205,116.725,92.245,67.765,43.285,18.805]; // ua[0..7] pin x (left edge) from tt_analog_1x2.def
+const UA=[189.54,165.06,140.58,116.1,91.62,67.14,42.66,18.18]; // ua[0..7] Metal4 pad left edge (centre x 191.04−24.48·i, 3.0×1.0 µm, y 0–1) from the ihp-sg13cmos5l tt_analog_1x2.def
 let blocks=[
  {n:"OTA+bias",x:14,y:40,w:97.7,h:64,g:"",ua:"0",c:"#CB6015"},
- {n:"Cf (cmim)",x:173.5,y:14,w:8.2,h:8.2,g:"",ua:"",c:"#2f6fb3"},
+ {n:"Cf (cap_cmomi 10x10, M1-M4)",x:170.48,y:13.19,w:11.04,h:10.43,g:"",ua:"",c:"#2f6fb3"},
  {n:"Comparator",x:122.7,y:40,w:32.6,h:25.7,g:"",ua:"",c:"#7a4fb3"},
  {n:"Trim/ref DAC",x:163.2,y:40,w:37.8,h:102.8,g:"",ua:"4",c:"#2a7a3b"},
  {n:"PTAT sensor + chopped comparator",x:14,y:168.8,w:86.4,h:75.9,g:"",ua:"3,5",c:"#b3261e"},
@@ -52,8 +52,8 @@ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
 function stripes(){const sw=num('sw'),sp=num('ss'),x=num('sx');return [{n:"VDPWR",x:x,w:sw},{n:"VGND",x:x+Math.max(5,sw+sp),w:sw}]}
 function draw(){cv.innerHTML='';
  el('rect',{x:0,y:0,width:W,height:H,fill:'none',stroke:'#888','stroke-width':.6});
- // digital pins top (Metal4) / analog pins bottom (TopMetal1) -- y axis down in SVG: die y=0 is bottom
- for(let i=0;i<8;i++){el('rect',{x:UA[i],y:H-2,width:1.75,height:2,fill:i<6?'#CB6015':'#aaa'});const t=el('text',{x:UA[i]-1,y:H-3.5,'font-size':4,fill:'currentColor'});t.textContent='ua'+i}
+ // digital pins top (Metal4) / analog pins bottom (Metal4 pads) -- y axis down in SVG: die y=0 is bottom
+ for(let i=0;i<8;i++){el('rect',{x:UA[i],y:H-2,width:3,height:1,fill:i<6?'#CB6015':'#aaa'});const t=el('text',{x:UA[i]-1,y:H-2.5,'font-size':4,fill:'currentColor'});t.textContent='ua'+i}
  el('rect',{x:29,y:0,width:160,height:1,fill:'#2f6fb3'});const t=el('text',{x:60,y:5.5,'font-size':4,fill:'currentColor'});t.textContent='digital pins (Metal4, top edge)';
  for(const s of stripes()){el('rect',{x:s.x,y:H-308,width:s.w,height:303,fill:s.n=='VDPWR'?'#b3261e':'#2f6fb3',opacity:.6});}
  blocks.forEach((b,i)=>{const g=el('g',{});const r=el('rect',{x:b.x,y:H-b.y-b.h,width:b.w,height:b.h,fill:b.c,'fill-opacity':.35,stroke:i===sel?'#000':b.c,'stroke-width':i===sel?1:.5,style:'cursor:move'},g);
@@ -92,18 +92,20 @@ function check(){const gap=num('gap'),tol=num('tol'),sw=num('sw'),ss=num('ss'),R
   const c=L.map(b=>b.x+b.w/2).sort((a,b)=>a-b);for(let i=0;i<c.length/2;i++){if(Math.abs((c[i]+c[c.length-1-i])/2-(c.reduce((a,b)=>a+b)/c.length))>tol){sym=false;msg.push(g)}}
   const ys=L.map(b=>b.y).sort((a,b)=>a-b);if(ys[ys.length-1]-ys[0]>tol&&L.length==2){sym=false;msg.push(g+': y offset')}}
  add(sym,'Matching groups are mirror-symmetric about their own axis and share y'+(msg.length?' ('+msg.join('; ')+')':''),'project rule');
- const hi=blocks.filter(b=>b.ua!==''&&b.y>=H/2);add(hi.length===0?true:null,'Pin-connected analog blocks in the lower half (ua pins are on the bottom edge)'+(hi.length?' — advisory, upper-half: '+hi.map(b=>b.n).join(', ')+' (needs a long M4/M5 lane; v5 routes it and passes DRC/LVS)':''),'advisory');
+ const hi=blocks.filter(b=>b.ua!==''&&b.y>=H/2);add(hi.length===0?true:null,'Pin-connected analog blocks in the lower half (ua pins are on the bottom edge)'+(hi.length?' — advisory, upper-half: '+hi.map(b=>b.n).join(', ')+' (needs a long M4 lane; the CMOS5L layout routes it and passes the official DRC/LVS)':''),'advisory');
  const lanes=blocks.filter(b=>b.y>40&&b.x+b.w>114&&b.x<182&&b.y+b.h>150);
- add(lanes.length===0,'Blocks above the first row keep clear of the M4 digital-pin lanes (x 114–182 µm run from the first-row tracks to the top edge)'+(lanes.length?': '+lanes.map(b=>b.n).join(', '):''),'generator rule (learned from routing)');
+ add(lanes.length===0,'Blocks above the first row keep clear of the Metal4 digital-pin lanes (x 114–182 µm run from the first-row tracks to the top edge)'+(lanes.length?': '+lanes.map(b=>b.n).join(', '):''),'generator rule (learned from routing)');
  add(blocks.every(b=>b.w*b.h>0&&b.w<=190),'Every block fits one tile width with 10 µm margin for lanes','generator rule');
  add(null,'Even number of rhigh segments per resistor (ends on the same side of the pcell)','generator rule — manual');
  add(null,'Unused uo_out / uio_out / uio_oe tied to GND (verify in RTL)','TT rule — manual');
-add(null,'Fill: run IHP filler (Qt KLayout macros sg13g2_filler_*.lym need a temporary EdgeSeal 39/0 frame; Magic generate_fill.py needs none). Min Activ density AFil.g 35% was still short in v5 — leave free area for Activ/GatPoly dummies','manual (density)');
- add(null,'Submit the UNFILLED GDS to the TT precheck: fill datatype 22 layers fail its layer check (TT adds fill later)','TT precheck');
- add(null,'No npn13G2/ESD PyCell marker layers 26/0, 33/0, 1/20 in the tile (TT precheck layer check); HeatTrans 51/0 stripped','TT precheck');
- add(null,'prBoundary on 189/4 = tile outline; pin-purpose shapes 50/2 (M4 digital pins) and 126/2 (TM1 pads/stripes); no $$$CONTEXT_INFO$$$ cell; top cell name tt_um_*','TT precheck');
- add(null,'Run Magic drc(full) on tile and every block (LU.d in npn/ptap PyCells is a known false-family)','manual');
- add(null,'Every ua pad ≥ TM1 pad size; digital pins only on M4 at DEF positions','TT IHP 1x2 DEF');
+add(null,'Metal1–Metal4 only: no Metal5/Via4, TopMetal1/TopVia1, MIM or nBuLay anywhere (TopMetal1 is reserved by Tiny Tapeout for the chip power grid). Power stripes and ua pads are Metal4','TT tech/ihp-sg13cmos5l, precheck tech_data.py');
+ add(null,'Horizontal tracks on Metal3, vertical lanes on Metal4 (Via3 between them); do not run Metal3 over the cap_cmomi, which uses Metal1–Metal3 over its whole footprint','generator rule');
+ add(null,'Cf is a cap_cmomi (10×10 µm, M1–M4, 100.153 fF per PyCell/model). Both its Metal4 spines are the only connection points; enter from outside its bounding box. IHP: not validated on CMOS5L silicon, no corner/mismatch model','IHP-Open-PDK dev, cap_cmomi.lib');
+ add(null,'Submit the UNFILLED GDS to the TT precheck: fill datatype 22 layers fail its layer check. The PyCell marker layers HeatTrans 51/0 and NoMetFiller 160/0 are not in the TT valid-layer list and are stripped for submission (NoMetFiller would otherwise keep metal fill off the cap)','TT precheck layer_check');
+ add(null,'Density (global minimum 35% on Metal1–4, 35% Activ, 15% GatPoly) is open on the unfilled tile; with the official IHP filler (needs a temporary EdgeSeal 39/0 ring) Metal3 and Metal4 stay just under 35% (31.9% / 32.3%) in the reference run','manual (density)');
+ add(null,'prBoundary on 189/4 = tile outline; pin-purpose shapes 50/2 (Metal4 pads, digital pins and power stripes); no $$$CONTEXT_INFO$$$ cell; top cell name tt_um_*','TT precheck');
+ add(null,'Run Magic drc(full) on the tile flat and on every block (latch-up LU.a/LU.b, M1.d and Gat.e hits appear on single PyCell transistor cells loaded alone; flat tile: 0)','manual');
+ add(null,'Every ua pad is the 3.0 × 1.0 µm Metal4 shape from the DEF; digital pins only on Metal4 at the DEF positions','TT ihp-sg13cmos5l 1x2 DEF');
  add(null,'rhigh resistors: even segment count, 1.35 µm segment spacing','generator rule');
  add(null,'Guard rings and well taps added per block (run DRC/LVS)','manual');
  add(null,'Run the IHP KLayout DRC/LVS decks after export','manual');

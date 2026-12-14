@@ -5,21 +5,21 @@ nmos$1|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$2|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$3|Poly minimum area < 0.09um^2 (Gat.e)|3
 nmos$3|N-diff distance to P-tap must be < 20.0um (LU.b)|2
-nmos$3|Metal1 minimum area < 0.09um^2 (M1.d)|4
+nmos$3|Metal1 minimum area < 0.09um^2 (M1.d)|6
 nmos$6|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$7|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$8|N-diff distance to P-tap must be < 20.0um (LU.b)|2
-nmos$8|Metal1 minimum area < 0.09um^2 (M1.d)|4
+nmos$8|Metal1 minimum area < 0.09um^2 (M1.d)|6
 nmos$9|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$10|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$11|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 nmos$12|N-diff distance to P-tap must be < 20.0um (LU.b)|2
-nmos$12|Metal1 minimum area < 0.09um^2 (M1.d)|4
+nmos$12|Metal1 minimum area < 0.09um^2 (M1.d)|6
 nmos$13|N-diff distance to P-tap must be < 20.0um (LU.b)|2
 pmos|P-diff distance to N-tap must be < 20.0um (LU.a)|2
 pmos$1|P-diff distance to N-tap must be < 20.0um (LU.a)|2
 pmos$2|P-diff distance to N-tap must be < 20.0um (LU.a)|2
 pmos$3|P-diff distance to N-tap must be < 20.0um (LU.a)|2
-pmos$3|Metal1 minimum area < 0.09um^2 (M1.d)|4
+pmos$3|Metal1 minimum area < 0.09um^2 (M1.d)|6
 pmos$4|P-diff distance to N-tap must be < 20.0um (LU.a)|2
 pmos$5|P-diff distance to N-tap must be < 20.0um (LU.a)|2

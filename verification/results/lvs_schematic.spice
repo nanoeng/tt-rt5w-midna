@@ -1,0 +1,76 @@
+* schematic generated from the same block definitions as the layout generator
+.subckt tt_um_midna_cryo_ihp ua[0] ua[1] ua[2] ua[3] ua[4] ua[5] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7] uo_out[0] uo_out[1] uio_in[0] uio_in[1] uio_in[2] VDPWR VGND
+Ccmim ua[0] ua[2] cap_cmomi w=10u l=10u
+Mota_M9 ota_m1 ota_a VGND VGND sg13_lv_nmos w=3.260u l=1.0u
+Mota_M10 ota_m2 ota_a VGND VGND sg13_lv_nmos w=3.260u l=1.0u
+Mota_M7 ota_a ota_vcn ota_m1 VGND sg13_lv_nmos w=1.810u l=0.5u
+Mota_M8 ua[2] ota_vcn ota_m2 VGND sg13_lv_nmos w=1.810u l=0.5u
+Mota_Mcn ota_vcn ota_vcn ota_sn VGND sg13_lv_nmos w=1.810u l=0.5u
+Mota_Mrn9 ota_sn ota_sn VGND VGND sg13_lv_nmos w=3.260u l=1.0u
+Mota_M1 ota_x1 ua[1] ota_tail VGND sg13_lv_nmos w=30.690u l=2.0u
+Mota_M2 ota_x2 ua[0] ota_tail VGND sg13_lv_nmos w=30.690u l=2.0u
+Mota_M0 ota_tail ota_vbn VGND VGND sg13_lv_nmos w=6.520u l=1.0u
+Mota_Mrn ota_vbn ota_vbn VGND VGND sg13_lv_nmos w=6.520u l=1.0u
+Mota_Msw ua[2] ui_in[6] ua[0] VGND sg13_lv_nmos w=0.300u l=0.13u
+Mota_M3 ota_x1 ota_vbp VDPWR VDPWR sg13_lv_pmos w=12.855u l=0.5u
+Mota_M4 ota_x2 ota_vbp VDPWR VDPWR sg13_lv_pmos w=12.855u l=0.5u
+Mota_M5 ota_a ota_vcp ota_x1 VDPWR sg13_lv_pmos w=5.470u l=0.5u
+Mota_M6 ua[2] ota_vcp ota_x2 VDPWR sg13_lv_pmos w=5.470u l=0.5u
+Mota_Mrp ota_vbp ota_vbp VDPWR VDPWR sg13_lv_pmos w=12.855u l=0.5u
+Mota_Mcp ota_vcp ota_vcp ota_sp VDPWR sg13_lv_pmos w=5.470u l=0.5u
+Mota_Mrp3 ota_sp ota_sp VDPWR VDPWR sg13_lv_pmos w=12.855u l=0.5u
+Mcmp_M1 cmp_p1 ua[2] cmp_tl VGND sg13_lv_nmos w=11.490u l=0.25u
+Mcmp_M2 cmp_p2 ua[1] cmp_tl VGND sg13_lv_nmos w=11.490u l=0.25u
+Mcmp_Mt cmp_tl ui_in[7] VGND VGND sg13_lv_nmos w=5.070u l=0.13u
+Mcmp_M3 cmp_on uo_out[0] cmp_p1 VGND sg13_lv_nmos w=4.855u l=0.13u
+Mcmp_M4 uo_out[0] cmp_on cmp_p2 VGND sg13_lv_nmos w=4.855u l=0.13u
+Mcmp_M5 cmp_on uo_out[0] VDPWR VDPWR sg13_lv_pmos w=8.310u l=0.13u
+Mcmp_M6 uo_out[0] cmp_on VDPWR VDPWR sg13_lv_pmos w=8.310u l=0.13u
+Mcmp_M7 cmp_on ui_in[7] VDPWR VDPWR sg13_lv_pmos w=0.465u l=0.13u
+Mcmp_M8 uo_out[0] ui_in[7] VDPWR VDPWR sg13_lv_pmos w=0.465u l=0.13u
+Mdac_Mr dac_g dac_g VGND VGND sg13_lv_nmos w=0.725u l=1.0u
+Mdac_Mu0_0 dac_m0 dac_g VGND VGND sg13_lv_nmos w=0.725u l=1.0u
+Mdac_Mu1_0 dac_m1 dac_g VGND VGND sg13_lv_nmos w=1.450u l=1.0u
+Mdac_Mu2_0 dac_m2 dac_g VGND VGND sg13_lv_nmos w=2.900u l=1.0u
+Mdac_Mu3_0 dac_m3 dac_g VGND VGND sg13_lv_nmos w=5.800u l=1.0u
+Mdac_Mu4_0 dac_m4 dac_g VGND VGND sg13_lv_nmos w=11.600u l=1.0u
+Mdac_Mu5_0 dac_m5 dac_g VGND VGND sg13_lv_nmos w=23.200u l=1.0u
+Mdac_Ms0 ua[4] ui_in[0] dac_m0 VGND sg13_lv_nmos w=0.300u l=0.13u
+Mdac_Ms1 ua[4] ui_in[1] dac_m1 VGND sg13_lv_nmos w=0.300u l=0.13u
+Mdac_Ms2 ua[4] ui_in[2] dac_m2 VGND sg13_lv_nmos w=0.350u l=0.13u
+Mdac_Ms3 ua[4] ui_in[3] dac_m3 VGND sg13_lv_nmos w=0.695u l=0.13u
+Mdac_Ms4 ua[4] ui_in[4] dac_m4 VGND sg13_lv_nmos w=1.395u l=0.13u
+Mdac_Ms5 ua[4] ui_in[5] dac_m5 VGND sg13_lv_nmos w=2.790u l=0.13u
+Mpts_M1 pts_p1 pts_ci1 pts_tl VGND sg13_lv_nmos w=11.490u l=0.25u
+Mpts_M2 pts_p2 pts_ci2 pts_tl VGND sg13_lv_nmos w=11.490u l=0.25u
+Mpts_Mt pts_tl uio_in[2] VGND VGND sg13_lv_nmos w=5.070u l=0.13u
+Mpts_M3 pts_on2 uo_out[1] pts_p1 VGND sg13_lv_nmos w=4.855u l=0.13u
+Mpts_M4 uo_out[1] pts_on2 pts_p2 VGND sg13_lv_nmos w=4.855u l=0.13u
+Mpts_M5 pts_on2 uo_out[1] VDPWR VDPWR sg13_lv_pmos w=8.310u l=0.13u
+Mpts_M6 uo_out[1] pts_on2 VDPWR VDPWR sg13_lv_pmos w=8.310u l=0.13u
+Mpts_M7 pts_on2 uio_in[2] VDPWR VDPWR sg13_lv_pmos w=0.465u l=0.13u
+Mpts_M8 uo_out[1] uio_in[2] VDPWR VDPWR sg13_lv_pmos w=0.465u l=0.13u
+Mpts_T1n ua[3] pts_chopb pts_ci1 VGND sg13_lv_nmos w=0.445u l=0.13u
+Mpts_T2n pts_tn pts_chopb pts_ci2 VGND sg13_lv_nmos w=0.445u l=0.13u
+Mpts_T3n ua[3] uio_in[0] pts_ci2 VGND sg13_lv_nmos w=0.445u l=0.13u
+Mpts_T4n pts_tn uio_in[0] pts_ci1 VGND sg13_lv_nmos w=0.445u l=0.13u
+Mpts_Ivn pts_chopb uio_in[0] VGND VGND sg13_lv_nmos w=0.300u l=0.13u
+Mpts_T1p ua[3] uio_in[0] pts_ci1 VDPWR sg13_lv_pmos w=1.395u l=0.13u
+Mpts_T2p pts_tn uio_in[0] pts_ci2 VDPWR sg13_lv_pmos w=1.395u l=0.13u
+Mpts_T3p ua[3] pts_chopb pts_ci2 VDPWR sg13_lv_pmos w=1.395u l=0.13u
+Mpts_T4p pts_tn pts_chopb pts_ci1 VDPWR sg13_lv_pmos w=1.395u l=0.13u
+Mpts_Ivp pts_chopb uio_in[0] VDPWR VDPWR sg13_lv_pmos w=0.600u l=0.13u
+Mpts_Ms1 ua[3] ua[3] VGND VGND sg13_lv_nmos w=6.040u l=1.0u
+Mpts_Ms2_0 ua[5] ua[5] VGND VGND sg13_lv_nmos w=48.320u l=1.0u
+Mdsw_Tdn ua[4] dsw_refb ua[0] VGND sg13_lv_nmos w=0.445u l=0.13u
+Mdsw_Irn dsw_refb uio_in[1] VGND VGND sg13_lv_nmos w=0.300u l=0.13u
+Mdsw_Tdp ua[4] uio_in[1] ua[0] VDPWR sg13_lv_pmos w=1.395u l=0.13u
+Mdsw_Irp dsw_refb uio_in[1] VDPWR VDPWR sg13_lv_pmos w=0.600u l=0.13u
+Rota_Rbn_7 ota_vbn VDPWR VGND rhigh w=0.5u l=114.56u
+Rota_Rbp_7 VGND ota_vbp VGND rhigh w=0.5u l=105.92u
+Rota_Rcn_11 ota_vcn VDPWR VGND rhigh w=0.5u l=174.72u
+Rota_Rcp_9 VGND ota_vcp VGND rhigh w=0.5u l=147.10u
+Rpts_R1_17 ua[3] VDPWR VGND rhigh w=0.5u l=264.42u
+Rpts_R2_17 pts_tn VDPWR VGND rhigh w=0.5u l=259.02u
+Rpts_Rn_0 pts_tn ua[5] VGND rhigh w=0.5u l=5.40u
+.ends
