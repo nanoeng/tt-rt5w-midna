@@ -29,13 +29,13 @@ Enable Settings -> Pages -> Source: GitHub Actions, then push; the gds and docs 
 - Feedback capacitor: MIM does not exist. Cf is now a `cap_cmomi` (10x10 um, Metal1-Metal4), 100.153 fF per the PDK PyCell and model. IHP states the model is not validated on CMOS5L silicon and has no corner or mismatch spread.
 - Router: Metal3 horizontals and Metal4 verticals (Via3). Power stripes (VDPWR x=1 um, VGND x=6 um, 2.4 um wide) and the 3.0 x 1.0 um ua pads are Metal4, as in TT's ihp-sg13cmos5l template files. TopMetal1 is reserved for the chip grid.
 - MOS and resistor models: the CMOS5L tree links the SG13G2 PSP103 model files, so gm/ID tables, sizing and all simulation results reproduce exactly (Monte-Carlo draws aside).
-- The PyCells emit marker layers HeatTrans 51/0 and (cap) NoMetFiller 160/0 that are not in the TT valid-layer list; they are stripped from the submitted GDS (`verification/scripts/strip.py`). Without NoMetFiller nothing keeps chip-level metal fill off the capacitor.
+- The cap_cmomi PyCell emits HeatTrans 51/0 and NoMetFiller 160/0, which are not in TT's valid-layer list. 51/0 is dropped; 160/0 is converted to Metal1-4 `.nofill` (8/23, 10/23, 30/23, 50/23) over the capacitor (`verification/scripts/nofill.py`). TT's fill (`tinytapeout-ihp-27a/fill/Makefile`, PDK `filler.py` -> `sg13cmos5l_filler_{ActGatP,Metal}.lym`) excludes `Metal<n>_nofill` exactly like 160/0, and the precheck accepts them.
 
 ## Results (14 Dec 2026, 1.2 V layout, official IHP SG13CMOS5L decks)
 | Check | Result |
 |---|---|
 | KLayout DRC (maximal rule set), unfilled submitted GDS | 0 geometric errors; 7 global density items open (AFil.g, GFil.g, M1.j-M4.j, TM1.c; TM1.c is not applicable to a tile that must not use TopMetal1) |
-| KLayout DRC, filled reference GDS (official IHP filler with a temporary edge-seal ring) | 2 items open: M3.j (31.6 %) and M4.j (33.1 %) global density < 35 % |
+| KLayout DRC, filled reference GDS (TT's fill steps, `verification/fill/run_tt_fill.sh`, on this tile with a temporary edge-seal ring) | 2 items open: M3.j (31.6 %) and M4.j (33.1 %) global density < 35 % |
 | Magic drc(full), flattened tile | 0 errors |
 | Magic drc(full), per transistor PyCell | 25 rule hits (LU.a, LU.b, M1.d, Gat.e) in 22 cells, checked in isolation |
 | Magic drc(full), block/top (router) cells and cap_cmomi, rhigh | 0 own hits |

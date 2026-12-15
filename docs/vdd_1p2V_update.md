@@ -60,7 +60,7 @@ No STL requirement is falsified (122 unique simulations).
 ## Layout changes
 - The wider devices make the OTA 135 x 65.9 um (was 97.7 x 64.0), so OTA + comparator + DAC no longer fit in one row of the 202.08 um tile.
   New floorplan: OTA (14, 40), DAC (157, 40), comparator (90, 114.9), PTAT (14, 170.3), dual-slope switch (16, 262.8); Cf unchanged.
-- Official checks on the regenerated, marker-stripped GDS: KLayout DRC 0 geometric errors (same 7 global density items); filled reference M3.j 31.6 %, M4.j 33.1 % still below 35 %;
+- Official checks on the regenerated GDS (HeatTrans dropped, NoMetFiller written as Metal1-4 nofill; see README): KLayout DRC 0 geometric errors (same 7 global density items); filled reference M3.j 31.6 %, M4.j 33.1 % still below 35 %;
   Magic flat tile 0, per-cell 25 hits in 22 transistor PyCells (LU.b 16, LU.a 6, M1.d 2, Gat.e 1); KLayout LVS PASS (65 MOS, 7 rhigh, cap_cmomi); TT precheck passed.
 - Long Metal4 verticals now carry the comparator inputs (ua[1], ua[2]) from y = 115 um down to the bottom channel; coupling to the digital lanes was not extracted or simulated.
 

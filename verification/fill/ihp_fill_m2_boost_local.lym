@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>Fill Metal2 Micro Boost</description>
+ <version>0.1</version>
+ <category>filler</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>false</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut/>
+ <show-in-menu>false</show-in-menu>
+ <group-name/>
+ <menu-path/>
+ <interpreter>dsl</interpreter>
+ <dsl-interpreter-name>drc-dsl-xml</dsl-interpreter-name>
+ <text>
+	# Extra Metal2 micro fill pass — places 1.0 x 1.0 um fill cells with
+	# 0.42 um spacing (the DRC minimum per M2Fil.b) in gaps too narrow
+	# for the standard medium (3.5 x 3.5) or small (1.0 x 1.0 on a 2.5 um
+	# pitch) cells.
+	#
+	# Runs tiled and multi-threaded. Optional: -rd threads=N (default: all
+	# cores), -rd tile_size=um (default: ~500, rounded to the fill pitch).
+
+	require 'etc'
+
+	n_threads = ($threads || Etc.nprocessors).to_i
+	tile_um = ($tile_size || 500).to_f
+
+	Metal2 = source.input("10/0")
+	Metal2_filler = source.input("10/22")
+	Metal2_nofill = source.input("10/23")
+	Metal2_slit = source.input("10/24")
+	TRANS = source.input("26/0")
+	EdgeSeal = source.input("39/0")
+	NoMetFiller = source.input("160/0")
+
+	width_m2_xs = 1.0
+	height_m2_xs = 1.0
+	distance_m2_xs = 0.42
+
+	print("Filling M2 micro boost\n")
+
+	# holes needs the whole seal ring, so compute it before switching to tiles
+	fill_area = EdgeSeal.holes
+
+	# The largest sizing below is 1.0 um, so a 5 um border is plenty
+	tiles(tile_um)
+	tile_borders(5.0)
+	threads(n_threads)
+
+	M2_excl = Metal2.sized(0.42, 0.42, "square_limit")
+	M2F_excl = Metal2_filler.sized(0.42, 0.42, "square_limit")
+	M2D_excl = TRANS.sized(1.0, 1.0, "square_limit")
+
+	M2Fil = fill_area - (M2_excl | M2F_excl | M2D_excl | Metal2_nofill | Metal2_slit | TRANS | NoMetFiller)
+
+	# Fill with our own tiling: the tiles sit on the fill grid (origin 0,0,
+	# pitch 1.42 um) and have no border, so every fill cell footprint lies in
+	# exactly one tile. That gives the same cells as one flat fill run, with
+	# no duplicates at tile edges (the DSL's tiled fill() adds a border and
+	# places the cells along tile edges twice).
+	ly = source.layout
+	dbu = ly.dbu
+	pitch = ((width_m2_xs + distance_m2_xs) / dbu).round
+	tile = [(tile_um / dbu / pitch).round, 1].max * pitch
+
+	fill_cell = ly.create_cell("Met2_XS_FILL_CELL")
+	fill_cell.shapes(ly.layer(10, 22)).insert(RBA::DBox.new(0.0, 0.0, width_m2_xs, height_m2_xs))
+
+	region = M2Fil.data
+	bbox = region.bbox
+	if !bbox.empty?
+		ox = bbox.left.div(pitch) * pitch
+		oy = bbox.bottom.div(pitch) * pitch
+
+		# LOCAL PATCH: this environment's TilingProcessor gives a nil _tile in the queued expression, so the same tiles
+		# are looped in Ruby (single thread); fill call and geometry are unchanged from TT's script.
+		nx = (bbox.right - ox).div(tile) + 1; ny = (bbox.top - oy).div(tile) + 1
+		ly.start_changes
+		begin
+			nx.times do |i| ny.times do |j|
+				tb = RBA::Box.new(ox + i*tile, oy + j*tile, ox + (i+1)*tile, oy + (j+1)*tile)
+				(region &amp; RBA::Region.new(tb)).fill(source.cell_obj, fill_cell.cell_index, RBA::Box.new(0, 0, pitch, pitch), RBA::Vector.new(pitch, 0), RBA::Vector.new(0, pitch), RBA::Point.new(0, 0), nil, RBA::Vector.new(0, 0), nil, tb)
+			end end
+		ensure
+			ly.end_changes
+		end
+	end
+
+	if fill_cell.parent_cells == 0
+		fill_cell.delete
+	end
+
+	RBA::CellView.active.layout.write($output_file)
+ </text>
+</klayout-macro>
